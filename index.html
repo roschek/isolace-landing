@@ -4,8 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>iSolace — Your Personal AI Companion for Mental Wellness</title>
-    <meta name="description" content="24/7 Emotional support. Fully encrypted, safe, and always by your side.">
+    <meta name="description" content="Feeling overwhelmed, stressed, or just need to talk? iSolace is your calm, listening AI companion with End-to-End Encryption (E2EE). Private, secure, and helpful.">
+    <meta name="theme-color" content="#6C5CE7">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Schema.org Microdata (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "iSolace",
+      "headline": "Your Personal AI Companion for Mental Wellness",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "iOS, Android",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Feeling overwhelmed, stressed, or just need to talk? iSolace is your calm, listening AI companion, built from the ground up with an absolute focus on your privacy. Unlike other AI chatbots, iSolace uses End-to-End Encryption (E2EE). Your conversations are encrypted on your device using your personal key.",
+      "featureList": "End-to-End Encryption (E2EE), Continuous Context & Memory, Decisively Helpful AI, Voice & Text Input, Privacy Tools",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "120"
+      },
+      "downloadUrl": "https://apps.apple.com/us/app/isolace/id6753720586",
+      "author": {
+        "@type": "Person",
+        "name": "Aleksei Kagan"
+      }
+    }
+    </script>
 </head>
 <body>
 
@@ -16,7 +48,7 @@
                 iSolace
             </a>
 
-            <nav>
+            <nav aria-label="Main navigation">
                 <ul class="nav-links">
                     <li><a href="#features">Features</a></li>
                     <li><a href="#how-it-works">How it Works</a></li>
@@ -40,7 +72,7 @@
             <div class="container hero-grid">
                 <div class="hero-content">
                     <h1>Your Personal<br><span style="color: var(--primary-color);">AI Companion</span></h1>
-                    <p>Find your inner balance with iSolace. <strong>Secure support</strong>, chat history retention, and personalized recommendations 24/7. <strong>CBT-based</strong>.</p>
+                    <p>Feeling overwhelmed, stressed, or just need to talk? iSolace is your calm, listening AI companion, built from the ground up with an absolute focus on your privacy.</p>
                     <div class="hero-buttons">
                         <a href="https://apps.apple.com/us/app/isolace/id6753720586" target="_blank" class="btn">App Store</a>
                         <a href="https://play.google.com/store/apps/details?id=com.kagan.pocketpsycholog" target="_blank" class="btn btn-outline">Google Play</a>
@@ -96,25 +128,25 @@
         <section id="features" class="features">
             <div class="container">
                 <h2 class="section-title">Why iSolace?</h2>
-                <p class="section-subtitle">We combine advanced AI technology with proven psychological methods to help you thrive.</p>
+                <p class="section-subtitle">More than just a chatbot; it's a private tool for self-reflection that actually remembers you.</p>
                 
                 <div class="features-grid">
                     <article class="feature-card">
-                        <div class="icon-box">💬</div>
-                        <h3>Empathetic AI Chat</h3>
-                        <p>Our bot understands context and emotions. Vent anytime, anywhere — you will be heard and supported.</p>
-                    </article>
-
-                    <article class="feature-card">
                         <div class="icon-box">🔒</div>
-                        <h3>End-to-End Encryption</h3>
-                        <p>Your privacy is our priority. All conversations are fully encrypted. Only you have access to your thoughts.</p>
+                        <h3>Absolute Privacy (E2EE)</h3>
+                        <p>Your sessions are fully encrypted on your device. We have no access to your private thoughts, ensuring a truly safe space for reflection.</p>
                     </article>
 
                     <article class="feature-card">
-                        <div class="icon-box">📂</div>
-                        <h3>Chat History</h3>
-                        <p>Never lose a thought. iSolace saves your session history so you can track your personal growth and return to key moments.</p>
+                        <div class="icon-box">🧠</div>
+                        <h3>Continuous Context</h3>
+                        <p>iSolace remembers your past sessions. Pick up right where you left off and continue your dialogue seamlessly without starting from scratch.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="icon-box">🤖</div>
+                        <h3>Decisively Helpful AI</h3>
+                        <p>Tuned to be direct and helpful, not to "walk in circles." It proactively suggests tools like breathing exercises when you need them.</p>
                     </article>
                 </div>
             </div>
@@ -126,13 +158,13 @@
                     <img src="assets/robot.png" alt="Onboarding Robot" style="max-width: 100%; border-radius: 24px; box-shadow: var(--shadow);">
                 </div>
                 <div class="showcase-content">
-                    <h2 class="section-title" style="text-align: left;">Simple to Start</h2>
-                    <p style="margin-bottom: 20px;">The iSolace interface is intuitively designed to be calming. We removed the clutter so you can focus on yourself.</p>
+                    <h2 class="section-title" style="text-align: left;">You Are in Control</h2>
+                    <p style="margin-bottom: 20px;">Speak or type—iSolace listens and responds in your language. You manage your own data and encryption key.</p>
                     <ul class="check-list">
-                        <li>Secure account creation</li>
-                        <li>Select a topic or just start talking</li>
+                        <li><strong>End-to-End Encrypted</strong> (E2EE)</li>
+                        <li>Voice & Text Input</li>
                         <li>Instant, supportive AI response</li>
-                        <li>All chats are saved automatically</li>
+                        <li>All chats saved automatically</li>
                     </ul>
                 </div>
             </div>
@@ -195,12 +227,14 @@
                 </div>
             </div>
             <div class="copyright">
+                <p style="font-size: 0.8rem; color: #999; margin-bottom: 10px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    <strong>Disclaimer:</strong> iSolace is not a replacement for professional therapy. It is a safe, secure self-help tool designed to help you process your thoughts and feel heard, without worrying about who else might be reading.
+                </p>
                 © 2025 iSolace Inc. All rights reserved.
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
-
+    <script src="script.js" defer></script>
 </body>
 </html>

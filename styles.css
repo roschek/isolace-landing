@@ -584,12 +584,14 @@ footer {
         opacity: 0;
         pointer-events: none;
         padding-bottom: 20px;
+        visibility: hidden; /* Accessibility improvement */
     }
 
     .nav-links.active {
         transform: translateY(0);
         opacity: 1;
         pointer-events: auto;
+        visibility: visible;
     }
 
     .nav-links li {
