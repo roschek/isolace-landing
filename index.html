@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iSolace — Your Personal AI Companion for Mental Wellness</title>
+    <meta name="description" content="24/7 Emotional support. Fully encrypted, safe, and always by your side.">
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #6C5CE7;
+            --primary-hover: #5649c0;
+            --bg-color: #F8F9FD;
+            --white: #FFFFFF;
+            --text-main: #2D3436;
+            --text-secondary: #636E72;
+            --border-radius: 24px;
+            --shadow: 0 10px 30px rgba(108, 92, 231, 0.1);
+            --container-width: 1200px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 4rem auto;
+            font-size: 1.1rem;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hamburger Menu Icon */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            transition: all 0.3s ease-in-out;
+            background-color: var(--text-main);
+            border-radius: 2px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 160px 0 100px 0;
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 480px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .mockup-placeholder {
+            background: linear-gradient(135deg, #E0C3FC 0%, #8EC5FC 100%);
+            border-radius: var(--border-radius);
+            height: 520px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .robot-mascot {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 140px;
+            height: 140px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            text-align: center;
+            border: 4px solid var(--primary-color);
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- Registration Mockup Styles --- */
+        .reg-mockup {
+            background-color: #F3F5FF; /* Light purple background from image */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-family: 'Segoe UI', sans-serif;
+            position: relative;
+            padding: 20px;
+        }
+
+        .reg-logo {
+            width: 80px;
+            height: 80px;
+            background: transparent;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .reg-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.2);
+        }
+
+        .reg-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .reg-subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .reg-input {
+            width: 85%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            background-color: white;
+            font-size: 0.9rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reg-input span {
+            color: #999;
+        }
+
+        .reg-btn {
+            width: 85%;
+            padding: 15px;
+            background-color: #8E2DE2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            cursor: default; /* It's a mockup */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reg-divider {
+            display: flex;
+            align-items: center;
+            width: 85%;
+            margin-bottom: 20px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .reg-divider::before, .reg-divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .reg-divider::before { margin-right: 10px; }
+        .reg-divider::after { margin-left: 10px; }
+
+        .reg-google-btn {
+            width: 85%;
+            padding: 12px;
+            background-color: white;
+            color: #333;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .reg-footer {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .reg-footer a {
+            color: #8E2DE2;
+            font-weight: 600;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-color: rgba(108, 92, 231, 0.2);
+            background: white;
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            background-color: rgba(108, 92, 231, 0.1);
+            color: var(--primary-color);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.8rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        /* --- Screens Showcase --- */
+        .showcase {
+            padding: 100px 0;
+            background-color: var(--bg-color);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .check-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* --- Feedback Section --- */
+        .feedback {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feedback-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            position: relative;
+        }
+        
+        .feedback-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: #dfe6e9;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .feedback-text {
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        /* --- CTA Section --- */
+        .cta-section {
+            padding: 100px 0;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-section .section-title {
+            color: var(--white);
+        }
+
+        .cta-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-section .btn-outline {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .cta-section .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+        
+        .cta-section .btn {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+        
+        .cta-section .btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #2D3436;
+            color: var(--white);
+            padding: 70px 0 20px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-col ul li a {
+            color: #b2bec3;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #4a5558;
+            color: #636E72;
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsive (Media Queries) --- */
+        @media (max-width: 968px) {
+            :root {
+                --container-width: 100%;
+            }
+            
+            .section-title { font-size: 2rem; }
+            .section-subtitle { font-size: 1rem; padding: 0 10px; }
+
+            /* Header & Menu */
+            .hamburger { display: block; }
+
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+            .nav-links {
+                position: fixed;
+                left: 0;
+                top: 70px;
+                gap: 0;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+                
+                /* Hidden state */
+                transform: translateY(-100%); 
+                opacity: 0;
+                pointer-events: none;
+                padding-bottom: 20px;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links li {
+                margin: 16px 0;
+            }
+
+            /* Hide the header button on mobile to save space, user can find it in Hero */
+            .header-btn { display: none; }
+
+            /* Hero adjustments */
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-buttons { justify-content: center; }
+            
+            .mockup-placeholder {
+                height: 400px;
+                margin-top: 20px;
+            }
+
+            /* Showcase */
+            .showcase-grid {
+                grid-template-columns: 1fr;
+                display: flex;
+                flex-direction: column-reverse; /* Text first on mobile usually better, but here image is nice */
+                gap: 40px;
+            }
+            
+            .showcase-content { text-align: center; }
+            .check-list { display: inline-block; text-align: left; }
+
+            /* Footer */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="assets/logo.png" alt="iSolace Logo" style="width: 40px; height: 40px; border-radius: 10px;">
+                iSolace
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li style="display: none;" class="mobile-only"><a href="#download" style="color: var(--primary-color); font-weight: bold;">Download App</a></li>
+                </ul>
+            </nav>
+
+            <a href="#download" class="btn header-btn">Download App</a>
+
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1>Your Personal<br><span style="color: var(--primary-color);">AI Companion</span></h1>
+                    <p>Find your inner balance with iSolace. <strong>Secure support</strong>, chat history retention, and personalized recommendations 24/7. <strong>CBT-based</strong>.</p>
+                    <div class="hero-buttons">
+                        <a href="https://apps.apple.com/us/app/isolace/id6753720586" target="_blank" class="btn">App Store</a>
+                        <a href="https://play.google.com/store/apps/details?id=com.kagan.pocketpsycholog" target="_blank" class="btn btn-outline">Google Play</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="mockup-placeholder" style="background: transparent; box-shadow: none; overflow: visible;">
+                         <!-- Registration Mockup -->
+                         <div style="background: #fff; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); overflow: hidden; width: 360px; height: 720px; position: relative; border: 8px solid #fff;">
+                             <div class="reg-mockup">
+                                 <div class="reg-logo">
+                                     <img src="assets/logo.png" alt="iSolace Logo">
+                                 </div>
+                                 <h2 class="reg-title">Create your account</h2>
+                                 <p class="reg-subtitle">Enter the fields below to get started</p>
+                                 
+                                 <div class="reg-input">
+                                     <span>👤</span> Enter name
+                                 </div>
+                                 <div class="reg-input">
+                                     <span>✉️</span> Enter email
+                                 </div>
+                                 <div class="reg-input">
+                                     <span>🔒</span> Create a password
+                                 </div>
+                                 
+                                 <button class="reg-btn">
+                                     <span>📝</span> Create account
+                                 </button>
+                                 
+                                 <div class="reg-divider">or</div>
+                                 
+                                 <button class="reg-google-btn">
+                                     <svg width="18" height="18" viewBox="0 0 18 18">
+                                         <path d="M17.64 9.2c0-.637-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+                                         <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H1.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+                                         <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H1.957A8.996 8.996 0 0 0 1 9c0 1.452.348 2.827.957 4.042l2.007-2.332z" fill="#FBBC05"/>
+                                         <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 1.957 4.958L3.964 7.27C4.672 5.143 6.656 3.58 9 3.58z" fill="#EA4335"/>
+                                     </svg>
+                                     Sign in with Google
+                                 </button>
+                                 
+                                 <div class="reg-footer">
+                                     Already have an account? <a href="#">Log in</a>
+                                 </div>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h2 class="section-title">Why iSolace?</h2>
+                <p class="section-subtitle">We combine advanced AI technology with proven psychological methods to help you thrive.</p>
+                
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="icon-box">💬</div>
+                        <h3>Empathetic AI Chat</h3>
+                        <p>Our bot understands context and emotions. Vent anytime, anywhere — you will be heard and supported.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="icon-box">🔒</div>
+                        <h3>End-to-End Encryption</h3>
+                        <p>Your privacy is our priority. All conversations are fully encrypted. Only you have access to your thoughts.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="icon-box">📂</div>
+                        <h3>Chat History</h3>
+                        <p>Never lose a thought. iSolace saves your session history so you can track your personal growth and return to key moments.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="showcase">
+            <div class="container showcase-grid">
+                <div class="mockup-placeholder" style="background: transparent; box-shadow: none; overflow: visible; height: auto;">
+                    <img src="assets/robot.png" alt="Onboarding Robot" style="max-width: 100%; border-radius: 24px; box-shadow: var(--shadow);">
+                </div>
+                <div class="showcase-content">
+                    <h2 class="section-title" style="text-align: left;">Simple to Start</h2>
+                    <p style="margin-bottom: 20px;">The iSolace interface is intuitively designed to be calming. We removed the clutter so you can focus on yourself.</p>
+                    <ul class="check-list">
+                        <li>Secure account creation</li>
+                        <li>Select a topic or just start talking</li>
+                        <li>Instant, supportive AI response</li>
+                        <li>All chats are saved automatically</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="feedback">
+            <div class="container">
+                <h2 class="section-title">User Stories</h2>
+                <div class="feedback-grid">
+                    <div class="feedback-card">
+                        <p class="feedback-text">"Finally, an app that doesn't just ask template questions but actually holds a conversation. The robot mascot is adorable and makes me feel safe."</p>
+                        <strong>— Sarah J.</strong>
+                    </div>
+                    <div class="feedback-card">
+                        <p class="feedback-text">"Helps me calm down before sleep. The interface is very pleasant, the purple color palette is soothing. Highly recommended!"</p>
+                        <strong>— Mike T.</strong>
+                    </div>
+                    <div class="feedback-card">
+                        <p class="feedback-text">"I love that I can scroll back and read what we discussed last week. It helps me see my progress clearly."</p>
+                        <strong>— Emily R.</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="download" class="cta-section">
+            <div class="container">
+                <h2 class="section-title">Start Your Journey Today</h2>
+                <p class="section-subtitle">Download iSolace now and find your peace.</p>
+                <div class="hero-buttons" style="justify-content: center;">
+                    <a href="https://apps.apple.com/us/app/isolace/id6753720586" target="_blank" class="btn">App Store</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.kagan.pocketpsycholog" target="_blank" class="btn btn-outline">Google Play</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">iSolace</div>
+                    <p style="color: #b2bec3; max-width: 300px;">Your trusted partner in finding inner peace and harmony.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Application</h4>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#download">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 iSolace Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".nav-links");
+        const navLinksItems = document.querySelectorAll(".nav-links a");
+
+        // Toggle menu on click
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navLinks.classList.toggle("active");
+        });
+
+        // Close menu when a link is clicked
+        navLinksItems.forEach(item => {
+            item.addEventListener("click", () => {
+                hamburger.classList.remove("active");
+                navLinks.classList.remove("active");
+            });
+        });
+    </script>
+
+</body>
+</html>
